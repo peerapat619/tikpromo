@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tikpromo</title>
+<link rel="icon" href="/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="app">
+  <nav id="sidebar">
+    <div class="side-logo"><img src="/logo.svg" alt=""></div>
+    <button class="tab active" data-page="create">
+      <svg viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2"/><path d="M10 9l5 3-5 3z"/></svg>
+      <span>สร้าง</span>
+    </button>
+    <button class="tab" data-page="series">
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18M8 5l-2 4M13 5l-2 4M18 5l-2 4"/></svg>
+      <span>ซีรีส์</span>
+    </button>
+    <button class="tab" data-page="stick">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><path d="M12 7.5v7M12 14.5l-4 6M12 14.5l4 6M6 10.5l6-1 6-1"/></svg>
+      <span>สติกแมน</span>
+    </button>
+    <button class="tab" data-page="settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      <span>ตั้งค่า</span>
+    </button>
+    <button class="tab" data-page="about">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+      <span>เกี่ยวกับ</span>
+    </button>
+  </nav>
+
+  <main>
+    <!-- ============ CREATE ============ -->
+    <section class="page active" id="page-create">
+      <div class="center">
+        <div class="brand">
+          <img src="/logo.svg" alt="">
+          <h1>tikpromo</h1>
+        </div>
+
+        <form id="omnibox" autocomplete="off">
+          <svg class="link-icon" viewBox="0 0 24 24"><path d="M9 15l6-6"/><path d="M11 6l.5-.5a5 5 0 0 1 7 7l-.5.5"/><path d="M13 18l-.4.5a5 5 0 0 1-7-7l.4-.5"/></svg>
+          <input id="link" placeholder="วางลิงก์ Shopee หรือพิมพ์ชื่อสินค้า" spellcheck="false">
+          <button id="go" type="submit" aria-label="ไปต่อ">
+            <svg class="arrow" viewBox="0 0 24 24"><path d="M7 7l5 5-5 5M13 7l5 5-5 5"/></svg>
+            <span class="spinner"></span>
+          </button>
+        </form>
+
+        <div class="action-row">
+          <button id="paste" class="button">
+            <svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h1a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h1"/></svg>
+            วาง
+          </button>
+          <div class="switcher" id="channel">
+            <button data-v="tiktok" class="active">tiktok shop</button>
+            <button data-v="shopee">shopee</button>
+          </div>
+        </div>
+        <p id="note" class="note" hidden></p>
+
+        <div id="editor" hidden>
+          <div class="box">
+            <div class="box-title">สินค้า</div>
+            <label>ชื่อสินค้า<input id="f-name"></label>
+            <div class="grid2">
+              <label>ราคา<input id="f-price" placeholder="299"></label>
+              <label>โปรโมชัน<input id="f-promo" placeholder="ส่งฟรี / ลด 50%"></label>
+            </div>
+            <label>จุดเด่น · หรือคัดลอกข้อความจากหน้าสินค้ามาวางทั้งหมด
+              <textarea id="f-details" rows="4" placeholder="เก็บเย็น 24 ชม.&#10;สแตนเลส 304&#10;ไม่รั่วซึม"></textarea></label>
+            <div class="grid3">
+              <label>คะแนน<input id="f-rating" placeholder="4.9"></label>
+              <label>จำนวนรีวิว<input id="f-reviews" placeholder="75.2k"></label>
+              <label>ขายแล้ว<input id="f-sold" placeholder="100k+"></label>
+            </div>
+            <div class="action-row left">
+              <div class="switcher" id="free_shipping">
+                <button data-v="0" class="active">ไม่ส่งฟรี</button>
+                <button data-v="1">ส่งฟรี</button>
+              </div>
+              <span class="hint muted">ตัวเลขพวกนี้ใช้ทำ hook "ขายแล้ว 100k+" และการ์ดท้ายคลิป ใส่เฉพาะตัวเลขจริง</span>
+            </div>
+            <label>กลุ่มเป้าหมาย<input id="f-audience" placeholder="วัยทำงาน, คนชอบเที่ยว"></label>
+
+            <div class="sub">รูปสินค้า</div>
+            <div id="images" class="images">
+              <label class="img-add" title="เพิ่มรูป">
+                <input type="file" id="img-input" accept="image/*" multiple hidden>
+                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+              </label>
+            </div>
+
+            <div class="sub">สไตล์</div>
+            <div class="switcher wrap" id="style">
+              <button data-v="fun" class="active">สนุก</button>
+              <button data-v="review">รีวิวจริงใจ</button>
+              <button data-v="sale">ขายด่วน</button>
+              <button data-v="problem">ปัญหา→ทางแก้</button>
+              <button data-v="luxury">พรีเมียม</button>
+            </div>
+            <div class="sub">ความยาว</div>
+            <div class="switcher" id="duration">
+              <button data-v="15">15s</button>
+              <button data-v="30" class="active">30s</button>
+              <button data-v="45">45s</button>
+              <button data-v="60">60s</button>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button id="btn-script" class="button">
+              <svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>
+              เขียนสคริปต์
+            </button>
+            <button id="btn-render" class="button primary">
+              <svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>
+              สร้างวิดีโอ
+            </button>
+          </div>
+
+          <div id="script-box" class="box" hidden>
+            <div class="box-title">สคริปต์ <span class="muted">· แก้ได้ทุกช่อง</span></div>
+            <p class="hint muted flow-tip">
+              แต่ละฉากมี <b>prompt วิดีโอ</b> ให้คัดลอกไปสร้างคลิปใน Google Flow / Dream Render แล้วกดช่อง 9:16 ของฉากนั้นเพื่อแนบคลิป
+              ฉากที่ไม่มีคลิปจะใช้รูปสินค้าแทน
+            </p>
+            <div class="grid2">
+              <label>หัวข้อใหญ่ฉากแรก<input id="s-hook-title" placeholder="ขายแล้ว 100k+"></label>
+              <label>ชื่อสินค้าสั้น<input id="s-hook-sub" placeholder="แก้วเก็บเย็น 780 มล."></label>
+            </div>
+            <div id="scenes"></div>
+            <div class="action-row">
+              <button id="add-scene" class="button small">+ เพิ่มฉาก</button>
+              <button id="copy-prompts" class="button small">คัดลอก prompt ทั้งหมด</button>
+            </div>
+            <label>เช็กลิสต์ท้ายคลิป (บรรทัดละข้อ)<textarea id="s-checklist" rows="3" placeholder="สแตนเลส 304 · ปลอด BPA&#10;มี 6 สีให้เลือก"></textarea></label>
+            <div class="grid2">
+              <label>ข้อความปุ่มท้ายคลิป<input id="s-cta"></label>
+              <label>แฮชแท็ก<input id="s-tags"></label>
+            </div>
+            <label>แคปชันโพสต์<textarea id="s-caption" rows="2"></textarea></label>
+          </div>
+
+          <div id="status" class="box" hidden>
+            <div class="progress"><div id="bar"></div></div>
+            <pre id="log"></pre>
+          </div>
+
+          <div id="result" class="box" hidden>
+            <div class="box-title">เสร็จแล้ว</div>
+            <div class="result">
+              <video id="video" controls playsinline></video>
+              <div class="result-side">
+                <a id="download" class="button primary" download>
+                  <svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+                  ดาวน์โหลด
+                </a>
+                <label>แคปชัน + แฮชแท็ก<textarea id="out-caption" rows="8" readonly></textarea></label>
+                <button id="copy" class="button">คัดลอกแคปชัน</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer>ตรวจข้อความก่อนโพสต์ทุกครั้ง · ใช้รูปและเพลงที่มีสิทธิ์ใช้เท่านั้น</footer>
+    </section>
+
+    <!-- ============ SERIES ============ -->
+    <section class="page" id="page-series">
+      <div class="settings wide">
+        <h2>ซีรีส์ AI</h2>
+        <div id="sr-list" class="series-list"></div>
+
+        <!-- new series -->
+        <div id="sr-new" class="box">
+          <div class="box-title">ซีรีส์ใหม่</div>
+          <label>ไอเดีย / เรื่องย่อ
+            <textarea id="sr-premise" rows="3" placeholder="เช่น พนักงานร้านกาแฟค้นพบว่าลูกค้าประจำคือพี่ชายที่หายไปตอนเด็ก แต่เขาจำเธอไม่ได้"></textarea></label>
+          <div class="sub">แนว</div>
+          <div class="switcher wrap" id="sr-genre"></div>
+          <div class="grid2">
+            <div><div class="sub">จำนวนตอน</div>
+              <div class="switcher" id="sr-neps">
+                <button data-v="5">5</button><button data-v="10" class="active">10</button>
+                <button data-v="20">20</button><button data-v="30">30</button>
+              </div></div>
+            <div><div class="sub">ความยาวต่อตอน</div>
+              <div class="switcher" id="sr-epsec">
+                <button data-v="45">45s</button><button data-v="60" class="active">60s</button>
+                <button data-v="90">90s</button><button data-v="120">2m</button>
+              </div></div>
+          </div>
+          <label>ตัวละครที่อยากได้ (ไม่บังคับ)<input id="sr-cast" placeholder="เช่น นางเอกนิสัยแรง พระเอกเงียบๆ มีน้องสาวจอมป่วน"></label>
+          <button id="sr-create" class="button primary">
+            <svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>
+            สร้างซีรีส์ (ตัวละคร + โครงทุกตอน)
+          </button>
+        </div>
+
+        <!-- series view -->
+        <div id="sr-view" hidden>
+          <div class="box">
+            <div class="box-title">ไบเบิลซีรีส์ <span class="muted">· แก้แล้วบันทึกอัตโนมัติ</span> <span id="sr-saved" class="muted"></span></div>
+            <label>ชื่อเรื่อง<input id="sr-title" class="big-input"></label>
+            <label>เรื่องย่อ<textarea id="sr-logline" rows="2"></textarea></label>
+            <div class="grid2">
+              <label>อารมณ์ของเรื่อง<input id="sr-tone"></label>
+              <label>ยุค / สถานที่<input id="sr-setting"></label>
+            </div>
+            <label>สไตล์ภาพ (อังกฤษ · ใส่ท้ายทุก prompt)<textarea id="sr-style" rows="2"></textarea></label>
+            <label>เส้นเรื่องทั้งซีซัน<textarea id="sr-arc" rows="3"></textarea></label>
+          </div>
+
+          <div class="box">
+            <div class="box-title">ตัวละคร <span class="muted">· LOOK คือคำบรรยายหน้าตาที่ใส่ใน prompt ทุกคลิป ห้ามเปลี่ยนบ่อย</span></div>
+            <div id="sr-chars" class="chars"></div>
+            <button id="sr-add-char" class="button small">+ เพิ่มตัวละคร</button>
+          </div>
+
+          <div class="box">
+            <div class="box-title">ตอนทั้งหมด</div>
+            <div id="sr-eps" class="eps"></div>
+            <button id="sr-add-ep" class="button small">+ เพิ่มตอน</button>
+          </div>
+
+          <!-- episode editor -->
+          <div id="sr-ep" class="box" hidden>
+            <div class="ep-head">
+              <span id="sr-ep-no" class="ep-no"></span>
+              <input id="sr-ep-title" class="big-input" placeholder="ชื่อตอน">
+            </div>
+            <label>โครงตอนนี้<textarea id="sr-ep-outline" rows="2"></textarea></label>
+            <div class="action-row left">
+              <input id="sr-ep-notes" placeholder="สั่งเพิ่ม (ไม่บังคับ) เช่น ให้มีฉากตบ, เปิดเผยความลับเรื่องสร้อย" class="grow">
+              <button id="sr-write" class="button">
+                <svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>
+                <span>เขียนบทตอนนี้</span>
+              </button>
+            </div>
+
+            <div id="sr-scenes-wrap" hidden>
+              <p class="hint muted flow-tip">คัดลอก <b>prompt</b> แต่ละฉากไปสร้างคลิปใน Google Flow (แนบรูปตัวละครเป็น ingredients ช่วยให้หน้าเหมือนเดิม)
+                แล้วกดช่อง 9:16 เพื่อแนบ · ถ้าคลิปมีเสียงพูดในตัว ติ๊ก "ใช้เสียงจากคลิป"</p>
+              <div id="sr-scenes"></div>
+              <div class="action-row">
+                <button id="sr-add-scene" class="button small">+ เพิ่มฉาก</button>
+                <button id="sr-copy-prompts" class="button small">คัดลอก prompt ทั้งตอน</button>
+              </div>
+              <div class="grid2">
+                <label>จุดค้างตอนจบ<textarea id="sr-cliff" rows="2"></textarea></label>
+                <label>ข้อความยั่วตอนต่อไป (การ์ดท้ายคลิป)<textarea id="sr-teaser" rows="2"></textarea></label>
+              </div>
+              <label>สรุปตอนนี้ <span class="muted">(AI ใช้ต่อเรื่องตอนถัดไป)</span><textarea id="sr-summary" rows="2"></textarea></label>
+              <button id="sr-render" class="button primary wide-btn">
+                <svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>
+                สร้างวิดีโอตอนนี้
+              </button>
+            </div>
+
+            <div id="sr-status" hidden>
+              <div class="progress"><div id="sr-bar"></div></div>
+              <pre id="sr-log" class="log"></pre>
+            </div>
+            <div id="sr-result" class="result" hidden>
+              <video id="sr-video" controls playsinline></video>
+              <div class="result-side">
+                <a id="sr-download" class="button primary" download>ดาวน์โหลด</a>
+                <label>แคปชัน<textarea id="sr-caption" rows="6" readonly></textarea></label>
+                <button id="sr-copy-cap" class="button">คัดลอกแคปชัน</button>
+              </div>
+            </div>
+          </div>
+
+          <button id="sr-delete" class="button small danger">ลบซีรีส์นี้</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STICK MAN ============ -->
+    <section class="page" id="page-stick">
+      <div class="settings wide">
+        <h2>คลิปสติกแมน</h2>
+        <p class="hint muted">ตัวการ์ตูนเส้น + เสียงบรรยาย + ซับใหญ่ แบบคลิปไวรัล · วาดเองทั้งหมด ไม่ต้องใช้ AI สร้างภาพ/วิดีโอ (ไม่เสียเงินเพิ่ม)</p>
+        <div class="box">
+          <div class="box-title">เรื่องที่จะเล่า</div>
+          <label>หัวข้อ / เรื่อง <span class="muted">· ใส่หลายประโยค (ขึ้นบรรทัดใหม่) = ใช้เป็นบทเลยถ้าไม่ใช้ AI</span>
+            <textarea id="st-topic" rows="3" placeholder="เช่น ทำไมคนเงินเดือนสูงถึงยังไม่มีเงินเก็บ"></textarea></label>
+          <div class="sub">รูปแบบ</div>
+          <div class="switcher wrap" id="st-format">
+            <button data-v="story" class="active">เล่าเรื่อง</button>
+            <button data-v="compare">เปรียบเทียบ A vs B</button>
+            <button data-v="explain">อธิบายความรู้</button>
+            <button data-v="funny">ตลก</button>
+            <button data-v="whatif">ถ้า...จะเป็นยังไง</button>
+          </div>
+          <div class="sub">ความยาว</div>
+          <div class="switcher" id="st-len">
+            <button data-v="30">30s</button><button data-v="45" class="active">45s</button>
+            <button data-v="60">60s</button><button data-v="90">90s</button>
+          </div>
+          <label>สั่งเพิ่ม (ไม่บังคับ)<input id="st-notes" placeholder="เช่น ตัวเอกชื่อต้น จบแบบหักมุม"></label>
+          <button id="st-write" class="button primary">
+            <svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>
+            <span>เขียนสคริปต์ + จัดฉาก</span>
+          </button>
+        </div>
+
+        <div id="st-box" class="box" hidden>
+          <div class="box-title">ฉาก <span class="muted">· แก้ได้ทุกช่อง ภาพตัวอย่างอัปเดตเอง · บันทึกในเครื่องอัตโนมัติ</span></div>
+          <label>ชื่อคลิป<input id="st-title"></label>
+          <div id="st-scenes"></div>
+          <div class="action-row">
+            <button id="st-add-scene" class="button small">+ เพิ่มฉาก</button>
+            <button id="st-clear" class="button small danger">ล้างทั้งหมด</button>
+          </div>
+          <div class="grid2">
+            <label>แคปชันโพสต์<textarea id="st-post" rows="2"></textarea></label>
+            <label>แฮชแท็ก<input id="st-tags"></label>
+          </div>
+          <button id="st-render" class="button primary wide-btn">
+            <svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>
+            สร้างวิดีโอ
+          </button>
+          <div id="st-status" hidden>
+            <div class="progress"><div id="st-bar"></div></div>
+            <pre id="st-log" class="log"></pre>
+          </div>
+          <div id="st-result" class="result" hidden>
+            <video id="st-video" controls playsinline></video>
+            <div class="result-side">
+              <a id="st-download" class="button primary" download>ดาวน์โหลด</a>
+              <label>แคปชัน<textarea id="st-caption" rows="6" readonly></textarea></label>
+              <button id="st-copy-cap" class="button">คัดลอกแคปชัน</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SETTINGS ============ -->
+    <section class="page" id="page-settings">
+      <div class="settings">
+        <h2>ตั้งค่า</h2>
+
+        <div class="set">
+          <h3>ธีม</h3>
+          <div class="switcher" id="theme">
+            <button data-v="auto" class="active">อัตโนมัติ</button>
+            <button data-v="dark">มืด</button>
+            <button data-v="light">สว่าง</button>
+          </div>
+        </div>
+
+        <div class="set">
+          <h3>เสียงพากย์</h3>
+          <div class="switcher wrap" id="voice"></div>
+          <h4>ความเร็วพูด</h4>
+          <div class="switcher" id="rate">
+            <button data-v="-10%">ช้า</button>
+            <button data-v="+0%">ปกติ</button>
+            <button data-v="+10%" class="active">เร็ว</button>
+            <button data-v="+25%">เร็วมาก</button>
+          </div>
+        </div>
+
+        <div class="set">
+          <h3>วิดีโอ</h3>
+          <div class="switcher" id="resolution"></div>
+          <p class="hint">720p เรนเดอร์เร็วกว่าประมาณ 2 เท่า</p>
+          <h4>การ์ดราคาท้ายคลิป</h4>
+          <div class="switcher" id="price_card">
+            <button data-v="1" class="active">เปิด</button>
+            <button data-v="0">ปิด</button>
+          </div>
+        </div>
+
+        <div class="set">
+          <h3>ซีรีส์</h3>
+          <h4>ชื่อคนพูดเหนือซับไตเติล</h4>
+          <div class="switcher" id="show_names">
+            <button data-v="1" class="active">แสดง</button>
+            <button data-v="0">ซ่อน</button>
+          </div>
+        </div>
+
+        <div class="set">
+          <h3>เพลงประกอบ</h3>
+          <div class="action-row left">
+            <label class="button">
+              <input type="file" id="bgm-input" accept="audio/*" hidden>
+              เลือกไฟล์เพลง
+            </label>
+            <span id="bgm-name" class="muted">ไม่มี</span>
+            <button id="bgm-clear" class="button small" hidden>ลบ</button>
+          </div>
+          <h4>ความดังเพลง <span id="bgm-vol-label" class="muted"></span></h4>
+          <input type="range" id="bgm-volume" min="0.03" max="0.5" step="0.01" value="0.15">
+        </div>
+
+        <div class="set">
+          <h3>AI เขียนสคริปต์</h3>
+          <div class="switcher" id="use_ai">
+            <button data-v="1" class="active">เปิด</button>
+            <button data-v="0">ปิด (ใช้แม่แบบ)</button>
+          </div>
+          <h4>Anthropic API key</h4>
+          <input id="api_key" type="password" placeholder="sk-ant-...  (เว้นว่างถ้าตั้ง ANTHROPIC_API_KEY ไว้)">
+          <p class="hint">เก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น · สมัครที่ console.anthropic.com</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="page" id="page-about">
+      <div class="settings">
+        <h2>เกี่ยวกับ</h2>
+        <div class="set">
+          <h3>tikpromo คืออะไร</h3>
+          <p>สร้างวิดีโอโปรโมทสินค้าแนวตั้ง 9:16 สำหรับ TikTok: วางลิงก์ Shopee หรือพิมพ์ชื่อสินค้า → AI เขียนสคริปต์ → พากย์เสียงไทย → ได้ MP4 พร้อมแคปชันและแฮชแท็ก</p>
+        </div>
+        <div class="set">
+          <h3>ลิงก์ Shopee</h3>
+          <p>โปรแกรมอ่านชื่อสินค้าจากลิงก์ และข้อมูลที่หน้าสินค้าเปิดเผยสำหรับพรีวิวลิงก์ (ชื่อ รูป คำอธิบาย) ถ้า Shopee ไม่ส่งรายละเอียดมา ให้คัดลอกข้อความจากหน้าสินค้ามาวางในช่อง "จุดเด่น" และบันทึกรูปสินค้ามาเพิ่มเอง AI จะคัดจุดขายให้</p>
+        </div>
+        <div class="set">
+          <h3>ทุกอย่างทำงานบนเครื่องนี้</h3>
+          <p>วิดีโอเรนเดอร์ในเครื่อง ไฟล์อยู่ในโฟลเดอร์ <code>output/</code> · ส่งข้อมูลสินค้าไปยัง Claude (เขียนสคริปต์) และบริการเสียงพากย์เท่านั้น</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="toast"></div>
+<script src="/app.js"></script>
+<script src="/series.js"></script>
+<script src="/stick.js"></script>
+</body>
+</html>
